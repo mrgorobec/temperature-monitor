@@ -2,11 +2,24 @@ import { Geometry } from './Geometry.js';
 import { StlLoader } from './StlLoader.js';
 
 export const COLORS = {body:[215,217,221],lid:[225,227,231],esp:[31,102,80],oled:[29,66,103],metal:[173,184,192],black:[23,31,37],gold:[196,160,82],screen:[92,230,247]};
+export const ENCLOSURE_COLORS = {
+  white: {label:'Білий', rgb:[235,237,240]},
+  black: {label:'Чорний', rgb:[48,51,57]},
+  green: {label:'Зелений', rgb:[61,130,94]},
+  red: {label:'Червоний', rgb:[190,62,67]},
+  gray: {label:'Сірий', rgb:[137,144,154]},
+};
+
 export const PART_NAMES = {assembly:'Збірка', body:'Корпус', lid:'Кришка', esp:'ESP32', oled:'OLED', sensor:'DS18B20'};
 
 /** Approximate electronics are positioned using the original v4 SCAD dimensions. */
 export class DeviceModel {
-  constructor(loader = new StlLoader()) { this.loader=loader; this.parts={}; }
+  constructor(loader = new StlLoader()) { this.loader=loader; this.parts={}; this.enclosureColor='white'; }
+  setEnclosureColor(name) {
+    if (!Object.hasOwn(ENCLOSURE_COLORS, name)) throw new Error('Unknown enclosure color');
+    this.enclosureColor = name;
+  }
+
   async load() {
     const [body,lid]=await Promise.all([
       this.loader.load('assets/body.stl',COLORS.body),
@@ -68,7 +81,7 @@ export class DeviceModel {
     const parts=mode==='assembly'?Object.keys(this.parts):[mode];
     return parts.flatMap(part=>{
       const source=part==='oled' && powered?[...this.parts[part],...this.display]:this.parts[part];
-      return source.map(face=>({color:face.color,p:face.p.map(point=>point.map((v,i)=>v+(mode==='assembly'?offsets[part][i]:0)))}));
+      return source.map(face=>({color:part==='body'||part==='lid'?ENCLOSURE_COLORS[this.enclosureColor].rgb:face.color,p:face.p.map(point=>point.map((v,i)=>v+(mode==='assembly'?offsets[part][i]:0)))}));
     });
   }
 }

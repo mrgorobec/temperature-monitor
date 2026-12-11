@@ -32,3 +32,17 @@ test('assembly includes a probe, separates without changing source and lights OL
   assert.equal(JSON.stringify(model.parts),original);
   assert.throws(()=>model.faces('missing',0,false));
 });
+
+test('enclosure color changes body and lid only and preserves source geometry',async()=>{
+  const model=new DeviceModel(loader);await model.load();
+  const original=JSON.stringify(model.parts);
+  const electronics=model.faces('esp',0,false);
+  for (const color of ['black','green','white','red','gray']) {
+    model.setEnclosureColor(color);
+    assert.deepEqual(model.faces('body',0,false)[0].color,model.faces('lid',0,false)[0].color);
+    assert.deepEqual(model.faces('esp',0,false),electronics);
+    assert.equal(model.enclosureColor,color);
+  }
+  assert.equal(JSON.stringify(model.parts),original);
+  assert.throws(()=>model.setEnclosureColor('unknown'));
+});

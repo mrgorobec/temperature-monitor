@@ -1,4 +1,4 @@
-import { DeviceModel, PART_NAMES } from './DeviceModel.js';
+import { DeviceModel, PART_NAMES, ENCLOSURE_COLORS } from './DeviceModel.js';
 import { CanvasRenderer } from './CanvasRenderer.js';
 import { AssemblyPlayer } from './AssemblyPlayer.js';
 
@@ -8,6 +8,7 @@ export class ViewerController {
     this.root=root;this.canvas=root.querySelector('canvas');
     this.status=root.querySelector('#model-status');this.slider=root.querySelector('#explode');
     this.playButton=root.querySelector('#play');this.mode='assembly';this.amount=.65;this.powered=false;
+    this.palette=root.parentElement.querySelector('.model-palette');
     this.model=new DeviceModel();this.renderer=new CanvasRenderer(this.canvas);
     this.player=new AssemblyPlayer({onUpdate:value=>{this.amount=value;this.draw();},onFinish:value=>{
       this.powered=value===0;this.playButton.textContent='▶ Play';this.draw();
@@ -24,6 +25,10 @@ export class ViewerController {
   draw() {
     this.renderer.draw(this.model.faces(this.mode,this.amount,this.powered),this.mode==='assembly');
     this.slider.value=Math.round(this.amount*100);
+    this.palette.querySelectorAll('[data-color]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.color === this.model.enclosureColor));
+    });
+    this.palette.querySelector('[data-color-name]').textContent = ENCLOSURE_COLORS[this.model.enclosureColor].label;
     this.root.querySelectorAll('[data-part]').forEach(button=>{
       const selected=button.dataset.part===this.mode;
       button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
@@ -40,6 +45,12 @@ export class ViewerController {
     this.player.play({from,to,duration:reduced?0:play?2800:700});
   }
   bind() {
+    this.palette.querySelectorAll('[data-color]').forEach(button => {
+      this.listen(button, 'click', () => {
+        this.model.setEnclosureColor(button.dataset.color);
+        this.draw();
+      });
+    });
     this.root.querySelectorAll('[data-part]').forEach(b=>this.listen(b,'click',()=>this.select(b.dataset.part)));
     this.listen(this.playButton,'click',()=>this.animate(1,0,true));
     this.listen(this.slider,'input',()=>{this.stop();this.amount=+this.slider.value/100;this.powered=false;this.draw();});
