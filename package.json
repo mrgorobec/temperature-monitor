@@ -1,0 +1,14 @@
+{
+  "name": "temperature-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal hardware project showcase with an interactive assembly model",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  },
+  "engines": { "node": ">=20" }
+}

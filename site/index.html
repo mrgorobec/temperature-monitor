@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Temperature Monitor — пристрій на ESP32 та DS18B20 для моніторингу температури й домашніх автоматизацій з Apple Home.">
+<title>Temperature Monitor — датчик температури для Apple Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="#">Temperature Monitor<span>Hardware-проєкт</span>
+</a>
+<nav aria-label="Навігація">
+<a href="#design">Дизайн</a>
+<a href="#details">Характеристики</a>
+<a class="pill" href="#model">Роздивитися</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">HARDWARE PROJECT · TEMPERATURE MONITOR</p>
+<h1>Температура приміщення.<br>
+<span>На екрані та в Apple Home.</span>
+</h1>
+<p class="intro">Датчик на ESP32 з OLED-дисплеєм.<br>Для спостереження за температурою та домашніх автоматизацій.</p>
+<a class="text-link" href="#model">Познайомитися ближче <span aria-hidden="true">＋</span>
+</a>
+<div class="hero-photo">
+<img src="assets/device.jpg" alt="Реальний Temperature Monitor: білий друкований корпус та OLED із температурою 23,5 °C" fetchpriority="high">
+</div>
+<p class="caption">Зібраний пристрій у корпусі, надрукованому на 3D-принтері.</p>
+</section>
+<section class="statement" id="design">
+<p class="eyebrow">ПРО ПРИСТРІЙ</p>
+<h2>Один датчик.<br>Різні приміщення.</h2>
+<p>Temperature Monitor вимірює температуру виносним датчиком DS18B20, показує її на OLED та передає в Apple Home. Його можна використовувати в кімнаті, гаражі, майстерні або для моніторингу бані — з урахуванням умов роботи датчика й електроніки.</p>
+</section>
+<section class="features">
+<article class="feature dark">
+<p class="eyebrow">ВИНОСНИЙ ДАТЧИК</p>
+<h3>Датчик окремо.<br>Плата — у корпусі.</h3>
+<div class="sensor-art">
+<div>
+</div>
+</div>
+<p>Виносний датчик можна розмістити в точці вимірювання, а корпус — у зручному місці. Для бані електроніка залишається поза гарячою та вологою парною.</p>
+</article>
+<article class="feature light">
+<p class="eyebrow">ВЛАСНИЙ КОРПУС</p>
+<h3>Корпус для<br>3D-друку.</h3>
+<div class="dimension-art">
+<div>100 <small>мм</small>
+</div>
+<span>60 × 50 мм</span>
+</div>
+<p>Модель v4 має місця для ESP32 та OLED, отвір USB-C і прохід кабелю датчика. Корпус створений для 3D-друку.</p>
+</article>
+</section>
+<section class="components" id="components">
+<div class="section-head">
+<div>
+<p class="eyebrow">ЩО ВСЕРЕДИНІ</p>
+<h2>З чого складається<br>пристрій.</h2>
+</div>
+<p>ESP32, OLED і виносний<br>датчик DS18B20.</p>
+</div>
+<div class="component-grid">
+<article class="component">
+<img src="assets/esp32.svg" alt="Ілюстрація ESP32" loading="lazy">
+<p class="eyebrow">Центр пристрою</p>
+<h3>ESP32</h3>
+<p>Отримує дані від датчика, керує дисплеєм і забезпечує підключення до домашньої мережі.</p>
+</article>
+<article class="component">
+<img src="assets/oled.svg" alt="Ілюстрація OLED" loading="lazy">
+<p class="eyebrow">Показники на екрані</p>
+<h3>OLED</h3>
+<p>Компактний екран показує поточну температуру. Достатньо одного погляду.</p>
+</article>
+<article class="component">
+<img src="assets/ds18b20.svg" alt="Ілюстрація DS18B20" loading="lazy">
+<p class="eyebrow">Виносний датчик</p>
+<h3>DS18B20</h3>
+<p>Вимірює температуру й передає дані на плату по кабелю.</p>
+</article>
+</div>
+<p class="caption">Схематичні ілюстрації компонентів. Вигляд конкретних модулів може відрізнятися.</p>
+<div class="assembly">
+<div>
+<p class="eyebrow">ЯК УСЕ ПОЄДНУЄТЬСЯ</p>
+<h3>Від датчика<br>до Apple Home.</h3>
+<p>Датчик підключений до ESP32. Плата передає показники на OLED та в Apple Home через домашню мережу.</p>
+</div>
+<div class="assembly-flow" role="img" aria-label="DS18B20 по кабелю з’єднаний з ESP32, ESP32 з OLED та Apple Home">
+<div class="flow-sensor">DS18B20<small>у точці вимірювання</small>
+</div>
+<span class="flow-line">
+</span>
+<div class="flow-board">ESP32<small>у корпусі</small>
+</div>
+<span class="flow-split">
+</span>
+<div class="flow-outputs">
+<div>OLED<small>на пристрої</small>
+</div>
+<div>Apple Home<small>через мережу</small>
+</div>
+</div>
+</div>
+</div>
+<div class="build-steps">
+<article>
+<h4>Під’єднати</h4>
+<p>Датчик і OLED підключаються до плати ESP32.</p>
+</article>
+<article>
+<h4>Зібрати</h4>
+<p>Плата фіксується в корпусі, дисплей — у передній панелі. Кабель датчика виводиться назовні.</p>
+</article>
+<article>
+<h4>Розмістити</h4>
+<p>Датчик розміщується в точці вимірювання, корпус — у сухому місці з відповідною температурою. Показники доступні на OLED та в Apple Home.</p>
+</article>
+</div>
+</section>
+<section class="home-feature">
+<svg class="home-icon" viewBox="0 0 100 100" role="img" aria-label="Apple Home">
+<defs>
+<linearGradient id="home-color" x2="0" y2="1">
+<stop stop-color="#ffcb48"/>
+<stop offset="1" stop-color="#f38a24"/>
+</linearGradient>
+</defs>
+<rect x="1" y="1" width="98" height="98" rx="23" fill="white" stroke="#eee"/>
+<path d="M19 45L50 18l31 27v35H19z" fill="url(#home-color)"/>
+<path d="M31 48l19-16 19 16v20H31z" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+<path d="M43 69V53h14v16" fill="none" stroke="white" stroke-width="5"/>
+</svg>
+<p class="eyebrow">APPLE HOME</p>
+<h2>Температура<br>в Apple Home.</h2>
+<p>Поточну температуру можна переглядати в застосунку «Дім» і використовувати як умову автоматизацій. Наприклад, для ввімкнення сумісного вентилятора або розетки при досягненні заданої температури. Для таких сценаріїв потрібні сумісні аксесуари та домашній центр Apple Home.</p>
+<div class="home-badge">Інтеграція з Apple Home</div>
+<p class="automation-link">
+<a href="https://support.apple.com/guide/iphone/use-automations-iph6d50ec543/ios" target="_blank" rel="noopener">Про автоматизації — у довідці Apple</a>
+</p>
+<div class="integration-notes">
+<article>
+<h3>Siri</h3>
+<p>Через Apple Home температуру можна запитувати в Siri. Доступність запитів залежить від налаштувань дому, назви датчика та мови Siri.</p>
+</article>
+<article>
+<h3>Home Assistant</h3>
+<p>Можливий наступний крок — підключення через Matter, якщо його підтримує встановлена прошивка. Інтеграцію цього екземпляра з Home Assistant ще не перевірено.</p>
+</article>
+</div>
+</section>
+<section class="model-section" id="model">
+<div class="section-head">
+<div>
+<p class="eyebrow">КОРПУС V4</p>
+<h2>3D-модель<br>корпусу.</h2>
+</div>
+<p>Корпус v4, ESP32, OLED та DS18B20 у спільній збірці.<br>Натисніть Play, щоб скласти пристрій і ввімкнути демоекран.</p>
+</div>
+<div class="model-stage">
+<canvas id="viewer" aria-label="Інтерактивна 3D-модель корпусу" tabindex="0">
+</canvas>
+<div class="model-controls">
+<button class="selected" data-part="assembly" aria-pressed="true">Збірка</button>
+<button data-part="body" aria-pressed="false">Корпус</button>
+<button data-part="lid" aria-pressed="false">Кришка</button>
+<button data-part="esp" aria-pressed="false">ESP32</button>
+<button data-part="oled" aria-pressed="false">OLED</button>
+<button data-part="sensor" aria-pressed="false">Датчик</button>
+<button id="reset">Скинути ракурс</button>
+</div>
+<div class="explode-controls">
+<button id="play" aria-label="Відтворити складання пристрою">▶ Play</button>
+<button id="assemble">Зібрати / розсунути</button>
+<label for="explode">Рознесення деталей</label>
+<input id="explode" type="range" min="0" max="100" value="65">
+</div>
+<p id="model-status">Завантаження моделі…</p>
+</div>
+<p class="caption">Перетягуйте для обертання · клавіші зі стрілками також працюють.<br>Корпус v4 — з оригінальних STL. ESP32, OLED та датчик — наближені моделі за розмірами SCAD, не перевірена CAD-копія пристрою на фото. Температура 23.5 °C — демонстраційна, не живі дані.</p>
+</section>
+<section class="photos">
+<div class="section-head">
+<div>
+<p class="eyebrow">ПРИКЛАД ВСТАНОВЛЕННЯ</p>
+<h2>Як це виглядає<br>на практиці.</h2>
+</div>
+<p>Цей екземпляр встановлено<br>для моніторингу температури в бані.</p>
+</div>
+<div class="cascade-gallery">
+<figure>
+<a href="assets/device.jpg" target="_blank" rel="noopener" aria-label="Відкрити фото: Повний корпус Temperature Monitor на столі з увімкненим OLED">
+<img src="assets/device.jpg" alt="Повний корпус Temperature Monitor на столі з увімкненим OLED" loading="lazy">
+</a>
+<figcaption>Перший запуск і перевірка дисплея.</figcaption>
+</figure>
+<figure>
+<a href="assets/installed.jpg" target="_blank" rel="noopener" aria-label="Відкрити фото: Пристрій на стіні поруч із дверима парної">
+<img src="assets/installed.jpg" alt="Пристрій на стіні поруч із дверима парної" loading="lazy">
+</a>
+<figcaption>Встановлений пристрій. Увесь корпус у кадрі.</figcaption>
+</figure>
+<figure>
+<a href="assets/installation-room.jpg" target="_blank" rel="noopener" aria-label="Відкрити фото: Temperature Monitor поруч із дерев’яними дверима парної">
+<img src="assets/installation-room.jpg" alt="Temperature Monitor поруч із дерев’яними дверима парної" loading="lazy">
+</a>
+<figcaption>Приклад використання для моніторингу бані.</figcaption>
+</figure>
+<figure>
+<a href="assets/installation-wide.jpg" target="_blank" rel="noopener" aria-label="Відкрити фото: Загальний вигляд встановлення Temperature Monitor">
+<img src="assets/installation-wide.jpg" alt="Загальний вигляд встановлення Temperature Monitor" loading="lazy">
+</a>
+<figcaption>Корпус із електронікою розміщений поза парною.</figcaption>
+</figure>
+</div>
+<p class="caption">Натисніть на фото, щоб відкрити його в повному розмірі.</p>
+</section>
+<section class="specs" id="details">
+<p class="eyebrow">ХАРАКТЕРИСТИКИ</p>
+<h2>Технічні деталі.</h2>
+<dl>
+<div>
+<dt>Основа</dt>
+<dd>ESP32 · 30-pin · USB-C</dd>
+</div>
+<div>
+<dt>Датчик</dt>
+<dd>DS18B20 · виносний</dd>
+</div>
+<div>
+<dt>Інтеграція</dt>
+<dd>Apple Home</dd>
+</div>
+<div>
+<dt>Дисплей у конструкції</dt>
+<dd>OLED · 0,96″</dd>
+</div>
+<div>
+<dt>Габарити корпусу v4</dt>
+<dd>100 × 60 × 50 мм</dd>
+</div>
+<div>
+<dt>Корпус</dt>
+<dd>3D-друк · окрема кришка</dd>
+</div>
+<div>
+<dt>Розміщення електроніки</dt>
+<dd>Сухе місце; для бані — поза парною</dd>
+</div>
+</dl>
+<p class="spec-note">Роботу датчика, OLED та Apple Home підтверджено власником. Габарити й параметри корпусу наведені для моделі v4; на фотографіях — інша версія корпусу.</p>
+</section>
+<section class="closing">
+<p class="eyebrow">TEMPERATURE MONITOR</p>
+<h2>Персональний<br>
+<span>hardware-проєкт.</span>
+</h2>
+<a class="pill" href="#model">Роздивитися корпус</a>
+</section>
+</main>
+<footer>
+<span>Temperature Monitor</span>
+<span>Персональний проєкт · ESP32 + DS18B20</span>
+</footer>
+<script type="module" src="js/main.js">
+</script>
+</body>
+</html>

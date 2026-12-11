@@ -1,0 +1,15 @@
+# Generated output and local files
+/dist/
+/node_modules/
+.DS_Store
+PROJECT_BRIEF_UA.txt
+update_layout.py
+DEPLOY.txt
+# Credentials and firmware are not part of this showcase
+.env
+.env.*
+!.env.example
+*.ino
+secrets.h
+*.pem
+*.key
